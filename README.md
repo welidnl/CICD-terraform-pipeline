@@ -66,19 +66,21 @@ The instance's `user_data` script installs `httpd` and serves a page that reads 
 │   └── workflows/
 │       └── terraform.yml        # CI/CD workflow
 └── infrastructure/
-    ├── main.tf                  # Module calls (ecs, vpc) wiring inputs and outputs
+    ├── main.tf                  # Module calls (vpc, ecs) wiring inputs and outputs
     ├── providers.tf             # AWS provider configuration including S3 backend for remote state
     ├── variables.tf             # Root input variables
+    ├── outputs.tf               # Root outputs (EC2_ID)
     ├── terraform.tfvars         # Variable values
     ├── .terraform.lock.hcl      # Provider version lock file
     └── modules/
         ├── ecs/
         │   ├── main.tf          # EC2 instance and security group
-        │   ├── variables.tf     # Module input variables
+        │   ├── variables.tf     # Module input variables (including vpc_id, subnet_id)
         │   └── outputs.tf       # Module outputs (e.g. instance ID)
         └── vpc/
             ├── main.tf          # VPC, subnet, internet gateway, routing
-            └── variables.tf     # Module input variables
+            ├── variables.tf     # Module input variables
+            └── outputs.tf       # Module outputs (vpc_id, subnet_id)
 ```
 
 ### Testing the Deployment
