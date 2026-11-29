@@ -28,8 +28,3 @@ variable "route_cidr" {
   description = "CIDR for the route table"
   type        = string
 }
-
-output "EC2_ID" {
-  description = "The ID of the EC2 Instance"
-  value       = aws_instance.ec2_tf.id
-}
