@@ -70,7 +70,7 @@ The instance's `user_data` script installs `httpd` and serves a page that reads 
     ├── providers.tf             # AWS provider configuration including S3 backend for remote state
     ├── variables.tf             # Root input variables
     ├── outputs.tf               # Root outputs (EC2_ID)
-    ├── terraform.tfvars         # Variable values
+    ├── terraform.tfvars.example # Example variable values (copy to terraform.tfvars)
     ├── .terraform.lock.hcl      # Provider version lock file
     └── modules/
         ├── ecs/
@@ -82,6 +82,14 @@ The instance's `user_data` script installs `httpd` and serves a page that reads 
             ├── variables.tf     # Module input variables
             └── outputs.tf       # Module outputs (vpc_id, subnet_id)
 ```
+
+### Variables
+
+Non-sensitive settings such as the region, instance type, CIDR blocks and availability zone have default values in `variables.tf`, so the workflow runs without any extra setup.
+
+The real `terraform.tfvars` file is gitignored and not committed. A `terraform.tfvars.example` file with placeholder values is included instead. To run the project locally, copy it to `terraform.tfvars` and fill in your own values. Terraform ignores the `.example` file, so it is for documentation only.
+
+Any sensitive value should have no default and be stored as a GitHub secret named `TF_VAR_<variable_name>`, which Terraform reads automatically in the workflow.
 
 ### Testing the Deployment
 
@@ -107,3 +115,7 @@ Once the workflow succeeds, find the instance's public IP in the AWS console and
 **Web server response**
 
 ![Apache page](images/web-page.png)
+
+## Technologies used:
+
+Terraform, TFLint, AWS, GitHub Actions

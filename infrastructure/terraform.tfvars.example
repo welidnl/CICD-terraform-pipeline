@@ -1,0 +1,11 @@
+# Copy this file to terraform.tfvars and replace the placeholder values.
+# terraform.tfvars is gitignored, so your real values stay out of the repo.
+# In GitHub Actions, set sensitive values as secrets named TF_VAR_<variable_name>.
+
+region            = "eu-west-2"
+instance_type     = "t3.micro"
+instance_ami      = "ami-0f34a23ccc1ac13d3"
+vpc_cidr          = "10.0.0.0/16"
+subnet_cidr       = "10.0.0.0/24"
+route_cidr        = "change"
+availability_zone = "change"
